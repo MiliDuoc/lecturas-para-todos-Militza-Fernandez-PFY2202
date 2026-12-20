@@ -17,21 +17,19 @@ function montarAplicacion() {
 }
 
 async function iniciarAplicacion() {
-  if (import.meta.env.DEV) {
-    try {
-      const { worker } = await import("./mocks/browser")
+  try {
+    const { worker } = await import("./mocks/browser")
 
-      await worker.start({
-        onUnhandledFrame: "bypass",
-        serviceWorker: {
-          url: "/mockServiceWorker.js",
-        },
-      })
+    await worker.start({
+      onUnhandledRequest: "bypass",
+      serviceWorker: {
+        url: `${import.meta.env.BASE_URL}mockServiceWorker.js`,
+      },
+    })
 
-      console.log("[MSW] Mocking enabled.")
-    } catch (error) {
-      console.error("Error iniciando MSW:", error)
-    }
+    console.log("[MSW] Mocking enabled.")
+  } catch (error) {
+    console.error("Error iniciando MSW:", error)
   }
 
   montarAplicacion()
